@@ -1,0 +1,54 @@
+# Логінів GitHub викладачів у raw_docs/ немає, тому власник усіх шляхів — @steamhubpuet.
+# Щоб передати дисципліну викладачеві, замініть @steamhubpuet на його логін (потрібен доступ write).
+# У коментарях — викладач із силабуса 2026/27 або укладачі РПНД.
+
+* @steamhubpuet
+
+# Структура ОП (гарант: Матвієнко Юрій)
+/program_passport.yaml @steamhubpuet
+/matrix_competencies.csv @steamhubpuet
+/CLAUDE.md @steamhubpuet
+/scripts/ @steamhubpuet
+/.github/ @steamhubpuet
+
+# Дисципліни
+/courses/mandatory/ok-01-treninh-moia-hromadianska-pozytsiia/ @steamhubpuet # укладачі: Костиренко Тамара Олексіївна
+/courses/mandatory/ok-02-dilova-ukrainska-mova/ @steamhubpuet # укладачі: Сарапин Віта
+/courses/mandatory/ok-03-vyshcha-matematyka/ @steamhubpuet # викладач: Кошова Оксана Петрівна
+/courses/mandatory/ok-04-fizyka/ @steamhubpuet # викладач: Кошова Оксана Петрівна
+/courses/mandatory/ok-05-inozemna-mova/ @steamhubpuet # викладач: Іщенко Валентина Леонідівна, Кононенко Олена Анатоліївна
+/courses/mandatory/ok-06-bezpeka-zhyttiediialnosti-ta-okhorona-pratsi/ @steamhubpuet # укладачі: Молчанова Наталія
+/courses/mandatory/ok-36-osnovy-natsionalnoho-sprotyvu/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-07-pravovi-osnovy-diialnosti-v-sferi-informatsiinykh/ @steamhubpuet # укладачі: Кульчій Олег
+/courses/mandatory/ok-08-osnovy-mekhatroniky-ta-robototekhniky-promyslovi/ @steamhubpuet # укладачі: Матвієнко Юрій, Парфьонова Тетяна, Чабан Олександр
+/courses/mandatory/ok-09-mikrokontrolery-ta-ikh-prohramuvannia/ @steamhubpuet # викладач: Чабан Олександр Валерійович
+/courses/mandatory/ok-10-matematychnyi-analiz/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-11-dyskretna-matematyka/ @steamhubpuet # викладач: Парфьонова Тетяна Олександрівна
+/courses/mandatory/ok-12-inzhenerna-hrafika-ta-dyzain/ @steamhubpuet # викладач: Чабан Олександр Валерійович
+/courses/mandatory/ok-13-web-dyzain/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-14-kompiuterna-skhemotekhnika-ta-arkhitektura-is/ @steamhubpuet # викладач: Чабан Олександр Валерійович
+/courses/mandatory/ok-15-alhorytmizatsiia-i-prohramuvannia/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-16-suchasni-movy-prohramuvannia/ @steamhubpuet # викладач: Чабан Олександр Валерійович
+/courses/mandatory/ok-17-3d-hrafika-ta-modeliuvannia/ @steamhubpuet # укладачі: Чабан Олександр, Матвієнко Юрій, Парфьонова Тетяна
+/courses/mandatory/ok-18-suchasni-tekhnolohii-3d-druku/ @steamhubpuet # укладачі: Матвієнко Юрій, Парфьонова Тетяна, Чабан Олександр
+/courses/mandatory/ok-19-orhanizatsiia-baz-danykh-ta-znan/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-20-obiektno-oriientovane-prohramuvannia/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-21-operatsiini-systemy-ta-ikh-obsluhovuvannia/ @steamhubpuet # укладачі: Матвієнко Юрій, Парфьонова Тетяна, Чабан Олександр
+/courses/mandatory/ok-22-povitriana-robototekhnika-ta-obsluhovuvannia/ @steamhubpuet # укладачі: Матвієнко Юрій, Парфьонова Тетяна, Чабан Олександр
+/courses/mandatory/ok-23-avtomatyka-ta-avtomatyzatsiia-vyrobnychykh/ @steamhubpuet # викладач: Чабан Олександр Валерійович
+/courses/mandatory/ok-24-kompiuterni-merezhi-ta-internet-rechei/ @steamhubpuet # укладачі: Капітоненко Євген, Матвієнко Юрій, Чабан Олександр
+/courses/mandatory/ok-25-tekhnolohii-zakhystu-informatsii/ @steamhubpuet # укладачі: Матвієнко Юрій, Парфьонова Тетяна, Чабан Олександр
+/courses/mandatory/ok-26-rozrobka-kliient-servernykh-zastosuvan/ @steamhubpuet # укладачі: Чабан Олександр, Матвієнко Юрій, Парфьонова Тетяна
+/courses/mandatory/ok-27-proektuvannia-ta-modeliuvannia-robototekhnichnykh/ @steamhubpuet # викладач: Чабан Олександр Валерійович
+/courses/mandatory/ok-28-testuvannia-prohramnykh-system-i-kompleksiv/ @steamhubpuet # укладачі: Матвієнко Юрій, Парфьонова Тетяна, Чабан Олександр
+/courses/mandatory/ok-29-administruvannia-prohramnykh-system-i-kompleksiv/ @steamhubpuet # укладачі: Капітоненко Євген, Матвієнко Юрій, Чабан Олександр
+/courses/mandatory/ok-30-obsluhovuvannia-i-remont-tekhnichnykh-zasobiv-is/ @steamhubpuet # укладачі: Матвієнко Юрій, Парфьонова Тетяна, Чабан Олександр
+/courses/mandatory/ok-31-kursova-robota/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-32-navchalno-oznaiomcha-praktyka/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-33-vyrobnycha-praktyka/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-34-pereddyplomna-praktyka/ @steamhubpuet # викладача не визначено
+/courses/mandatory/ok-35-kvalifikatsiina-robota-ta-ii-zakhyst/ @steamhubpuet # викладача не визначено
+/courses/elective/vk-01-vybirkova-dystsyplina-1/ @steamhubpuet # викладача не визначено
+/courses/elective/vk-02-vybirkova-dystsyplina-2/ @steamhubpuet # викладача не визначено
+/courses/elective/vk-03-dystsyplina-profesiinoho-vyboru-1/ @steamhubpuet # викладача не визначено
+/courses/elective/vk-04-dystsyplina-profesiinoho-vyboru-2/ @steamhubpuet # викладача не визначено

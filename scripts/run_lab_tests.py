@@ -23,9 +23,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def changed_courses(base: str) -> set[Path]:
-    r = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", base, "HEAD"], capture_output=True, text=True, check=True)
+    # Порівняння з робочим деревом (а не з HEAD), щоб бачити й незакомічені зміни агента, плюс нові файли.
+    r = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", base], capture_output=True, text=True, check=True)
+    u = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard"], capture_output=True, text=True, check=True)
     out = set()
-    for f in r.stdout.splitlines():
+    for f in r.stdout.splitlines() + u.stdout.splitlines():
         parts = Path(f).parts
         if len(parts) >= 3 and parts[0] == "courses":
             out.add(ROOT / parts[0] / parts[1] / parts[2])

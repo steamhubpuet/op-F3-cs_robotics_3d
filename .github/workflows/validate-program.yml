@@ -67,15 +67,19 @@ jobs:
             const pr = context.payload.pull_request;
             const { owner, repo } = context.repo;
             const isG = login => guarantors.includes((login || '').toLowerCase());
+            // Тексти, які AI-агент пише від облікового запису гаранта, мають підпис Claude Code / Codex:
+            // такий тег не є дозволом людини.
+            const AI_SIGNATURE = /Generated (with|by) \[?(Claude Code|Codex)/i;
+            const hasTag = text => (text || '').includes(TAG) && !AI_SIGNATURE.test(text || '');
             let allowed = false, by = '';
-            if (isG(pr.user.login) && `${pr.title}\n${pr.body || ''}`.includes(TAG)) { allowed = true; by = `опис PR (${pr.user.login})`; }
+            if (isG(pr.user.login) && hasTag(`${pr.title}\n${pr.body || ''}`)) { allowed = true; by = `опис PR (${pr.user.login})`; }
             const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: pr.number, per_page: 100 });
             for (const r of reviews) {
-              if (isG(r.user?.login) && (r.body || '').includes(TAG) && r.state !== 'DISMISSED') { allowed = true; by = `рев'ю ${r.user.login}`; }
+              if (isG(r.user?.login) && hasTag(r.body) && r.state !== 'DISMISSED') { allowed = true; by = `рев'ю ${r.user.login}`; }
             }
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
             for (const c of comments) {
-              if (isG(c.user?.login) && (c.body || '').includes(TAG)) { allowed = true; by = `коментар ${c.user.login}`; }
+              if (isG(c.user?.login) && hasTag(c.body)) { allowed = true; by = `коментар ${c.user.login}`; }
             }
             core.info(allowed ? `Дозвіл гаранта знайдено: ${by}` : 'Дозволу гаранта на зміну структури немає');
             core.setOutput('allowed', allowed ? 'true' : 'false');

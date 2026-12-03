@@ -1,0 +1,150 @@
+# CurInSync: щомісячний AI-аудит актуальності стеку та змісту дисциплін.
+# Запускається ЛИШЕ за розкладом або вручну — коміти агента не перезапускають цей конвеєр (захист від рекурсії).
+#
+# Секрети / змінні репозиторію (Settings → Secrets and variables → Actions):
+#   ANTHROPIC_API_KEY          — ключ API (або ключ корпоративного шлюзу LiteLLM)
+#   OPENAI_API_KEY             — для агента Codex CLI (необов'язково)
+#   CURINSYNC_PR_TOKEN         — токен GitHub App / fine-grained PAT (contents + pull-requests: write), щоб PR агента
+#                                запускав validate-program (PR від GITHUB_TOKEN не запускають інші workflow)
+#   vars.ANTHROPIC_BASE_URL    — адреса корпоративного API-шлюзу (контроль бюджету токенів), необов'язково
+#   vars.OPENAI_BASE_URL       — те саме для Codex
+#   vars.CURINSYNC_MODEL       — модель агента (необов'язково)
+name: curriculum-sync
+
+on:
+  schedule:
+    - cron: '0 6 1 * *'   # щомісяця 1-го числа о 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      custom_focus:
+        description: 'Додатковий фокус перевірки (напр. «ОК09: перехід на ESP-IDF 5.x»)'
+        required: false
+        default: ''
+      agent:
+        description: 'Агент'
+        type: choice
+        options: [claude, codex]
+        default: claude
+      max_turns:
+        description: 'Ліміт ітерацій агента (--max-turns)'
+        required: false
+        default: '40'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: curriculum-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      AGENT: ${{ inputs.agent || 'claude' }}
+      MAX_TURNS: ${{ inputs.max_turns || '40' }}
+      CUSTOM_FOCUS: ${{ inputs.custom_focus }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Залежності
+        run: |
+          pip install pyyaml platformio
+          git fetch origin main
+
+      - name: Підготовка завдання агенту
+        run: |
+          mkdir -p build/ai-sync
+          cp .github/prompts/curriculum-sync.md build/ai-sync/prompt.md
+          if [ -n "$CUSTOM_FOCUS" ]; then
+            printf '\n\nДодатковий фокус цього запуску (від ініціатора запуску): %s\n' "$CUSTOM_FOCUS" >> build/ai-sync/prompt.md
+          fi
+
+      - name: Агент Claude Code (headless)
+        if: env.AGENT == 'claude'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
+          MODEL: ${{ vars.CURINSYNC_MODEL }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          [ -z "$ANTHROPIC_BASE_URL" ] && unset ANTHROPIC_BASE_URL
+          MODEL_ARGS=(); [ -n "$MODEL" ] && MODEL_ARGS=(--model "$MODEL")
+          claude -p "$(cat build/ai-sync/prompt.md)" \
+            --max-turns "$MAX_TURNS" \
+            --mcp-config .mcp.json \
+            --permission-mode acceptEdits \
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,mcp__context7,Bash(python scripts/check_matrix.py:*),Bash(python scripts/check_structure.py:*),Bash(python scripts/run_lab_tests.py:*),Bash(pio test:*),Bash(pio run:*),Bash(python -m pytest:*),Bash(git diff:*),Bash(git status:*)" \
+            --disallowedTools "Bash(git push:*),Bash(git commit:*),Bash(gh:*)" \
+            --output-format json "${MODEL_ARGS[@]}" > build/ai-sync/agent-log.json
+
+      - name: Агент OpenAI Codex CLI (headless)
+        if: env.AGENT == 'codex'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+        run: |
+          npm install -g @openai/codex
+          [ -z "$OPENAI_BASE_URL" ] && unset OPENAI_BASE_URL
+          codex exec --full-auto "$(cat build/ai-sync/prompt.md)" > build/ai-sync/agent-log.txt
+
+
+      - name: Відкат службових файлів, які агент не має права змінювати
+        run: |
+          git checkout -- .github CLAUDE.md AGENTS.md scripts templates program_passport.yaml matrix_competencies.csv 2>/dev/null || true
+          git status --short
+
+      - name: Детермінована перевірка змін агента (захищені поля — без дозволу)
+        shell: bash
+        env:
+          ALLOW_STRUCTURE_CHANGE: 'false'
+        run: |
+          { python scripts/check_matrix.py && python scripts/check_structure.py --base-ref origin/main; } | tee build/ai-sync/check_matrix.txt
+          python scripts/run_lab_tests.py --changed origin/main --report build/ai-sync/lab-tests.md
+
+      - name: Формування опису PR
+        id: body
+        run: |
+          {
+            if [ -f build/ai-sync/pr_body.md ]; then cat build/ai-sync/pr_body.md; else
+              echo "## Що змінено"; echo; echo "Оновлено дати перевірки \`last_synced_with_industry\`."; fi
+            echo; echo "---"; echo "### Автоматична верифікація (CI)"; echo; echo '```'
+            tail -n 30 build/ai-sync/check_matrix.txt; echo '```'; echo
+            cat build/ai-sync/lab-tests.md; echo
+            echo "_PR створено автоматично конвеєром curriculum-sync (запуск #${{ github.run_number }}, агент: ${AGENT}). Злиття — лише після рев'ю викладача / гаранта ОП._"
+          } > build/ai-sync/final_body.md
+
+      - name: Створення Pull Request (лише за наявності змін)
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.CURINSYNC_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          branch: ai-sync/curriculum-${{ github.run_number }}
+          base: main
+          commit-message: "ai-sync: щомісячний аудит актуальності дисциплін (#${{ github.run_number }})"
+          title: "AI-аудит актуальності програми №${{ github.run_number }}"
+          body-path: build/ai-sync/final_body.md
+          labels: ai-sync
+          add-paths: |
+            courses/**
+          delete-branch: true
+
+      - name: Журнал агента
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-sync-${{ github.run_number }}
+          path: build/ai-sync/
+          retention-days: 30

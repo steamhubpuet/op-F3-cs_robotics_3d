@@ -1,0 +1,103 @@
+# CurInSync: автоматична валідація ОП на кожен PR.
+#   * scripts/check_matrix.py    — кредити ЄКТС, години, матриця ПРН, пререквізити (перевірки репозиторію ОП);
+#   * scripts/check_structure.py — захищені параметри не змінено без [ALLOW-STRUCTURE-CHANGE] від гаранта ОП;
+#   * scripts/run_lab_tests.py   — збірка та автотести лабораторних робіт у змінених дисциплінах.
+# Зробіть перевірку «validate» обов'язковою в правилах захисту гілки main.
+# Гарант ОП: змінна репозиторію GUARANTOR_GITHUB (логіни через кому); якщо її немає —
+# власники /program_passport.yaml у .github/CODEOWNERS.
+name: validate-program
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Залежності
+        run: pip install pyyaml pytest platformio
+
+      - name: Хто є гарантом ОП
+        id: guarantor
+        env:
+          GUARANTOR_GITHUB: ${{ vars.GUARANTOR_GITHUB }}
+        run: |
+          if [ -n "$GUARANTOR_GITHUB" ]; then
+            echo "logins=$GUARANTOR_GITHUB" >> "$GITHUB_OUTPUT"
+          else
+            owners=$(grep -E '^/program_passport\.yaml[[:space:]]' .github/CODEOWNERS 2>/dev/null | tail -1 | sed 's/#.*//' | tr ' ' '\n' | grep '^@' | sed 's/^@//' | paste -sd, -)
+            echo "logins=$owners" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Чи дозволив гарант зміну структури
+        id: allow
+        if: github.event.pull_request
+        uses: actions/github-script@v7
+        env:
+          GUARANTORS: ${{ steps.guarantor.outputs.logins }}
+        with:
+          script: |
+            const TAG = '[ALLOW-STRUCTURE-CHANGE]';
+            const guarantors = (process.env.GUARANTORS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+            core.info(`Гарант(и) ОП: ${guarantors.join(', ') || 'не визначено'}`);
+            const pr = context.payload.pull_request;
+            const { owner, repo } = context.repo;
+            const isG = login => guarantors.includes((login || '').toLowerCase());
+            // Тексти, які AI-агент пише від облікового запису гаранта, мають підпис Claude Code / Codex:
+            // такий тег не є дозволом людини.
+            const AI_SIGNATURE = /Generated (with|by) \[?(Claude Code|Codex)/i;
+            const hasTag = text => (text || '').includes(TAG) && !AI_SIGNATURE.test(text || '');
+            let allowed = false, by = '';
+            if (isG(pr.user.login) && hasTag(`${pr.title}\n${pr.body || ''}`)) { allowed = true; by = `опис PR (${pr.user.login})`; }
+            const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: pr.number, per_page: 100 });
+            for (const r of reviews) {
+              if (isG(r.user?.login) && hasTag(r.body) && r.state !== 'DISMISSED') { allowed = true; by = `рев'ю ${r.user.login}`; }
+            }
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
+            for (const c of comments) {
+              if (isG(c.user?.login) && hasTag(c.body)) { allowed = true; by = `коментар ${c.user.login}`; }
+            }
+            core.info(allowed ? `Дозвіл гаранта знайдено: ${by}` : 'Дозволу гаранта на зміну структури немає');
+            core.setOutput('allowed', allowed ? 'true' : 'false');
+
+      - name: check_matrix.py — кредити, години, матриця ПРН, пререквізити
+        run: python scripts/check_matrix.py
+
+      - name: check_structure.py — захищені параметри
+        if: github.event.pull_request
+        env:
+          ALLOW_STRUCTURE_CHANGE: ${{ steps.allow.outputs.allowed || 'false' }}
+        run: python scripts/check_structure.py --base-ref "origin/${{ github.event.pull_request.base.ref }}"
+
+      - name: Автотести лабораторних робіт
+        run: |
+          if [ -n "${{ github.event.pull_request.base.ref }}" ]; then
+            python scripts/run_lab_tests.py --changed "origin/${{ github.event.pull_request.base.ref }}" --report build/lab-tests.md
+          else
+            python scripts/run_lab_tests.py --report build/lab-tests.md
+          fi
+          cat build/lab-tests.md >> "$GITHUB_STEP_SUMMARY"

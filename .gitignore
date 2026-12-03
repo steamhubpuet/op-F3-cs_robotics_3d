@@ -1,1 +1,7 @@
 raw_docs/
+build/
+__pycache__/
+.pytest_cache/
+.pio/
+node_modules/
+~$*

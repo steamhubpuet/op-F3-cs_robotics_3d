@@ -1,0 +1,80 @@
+# CurInSync: автогенерація офіційних PDF (РПНД + паспорт ОП) після злиття PR у main.
+name: build-official-pdfs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'courses/**/syllabus.md'
+      - 'program_passport.yaml'
+      - 'matrix_competencies.csv'
+      - 'templates/**'
+      - 'scripts/build_pdf.sh'
+      - 'scripts/render_pdf_source.py'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Зібрати всі документи'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  PANDOC_VERSION: "3.6.4"
+  TYPST_VERSION: "0.13.1"
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Інструменти верстки
+        run: |
+          pip install pyyaml
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-dejavu-core
+          curl -sSL -o /tmp/pandoc.deb "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb"
+          sudo dpkg -i /tmp/pandoc.deb
+          curl -sSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" | tar xJ -C /tmp
+          sudo install /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
+          pandoc --version | head -1 && typst --version
+
+      - name: Валідація перед публікацією
+        run: python scripts/check_matrix.py
+
+      - name: Генерація PDF
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            scripts/build_pdf.sh
+          else
+            scripts/build_pdf.sh --changed "$BEFORE"
+          fi
+          ls -la build/pdf
+
+      - name: Артефакт із PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-pdfs-${{ github.run_number }}
+          path: build/pdf/*.pdf
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Публікація в GitHub Release (архів для ЕДО / акредитаційної справи)
+        if: vars.CURINSYNC_PUBLISH_RELEASE != 'false' && hashFiles('build/pdf/*.pdf') != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pdf-${{ github.run_number }}
+          name: "Офіційні PDF №${{ github.run_number }} (${{ github.sha }})"
+          body: "Згенеровано автоматично після злиття змін у main. Ревізія: ${{ github.sha }}."
+          files: build/pdf/*.pdf

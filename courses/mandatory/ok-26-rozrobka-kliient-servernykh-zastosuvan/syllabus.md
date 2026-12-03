@@ -18,10 +18,10 @@ corequisites: [OK-19, OK-31, OK-33, OK-34, OK-35]
 postrequisites: []
 program_learning_outcomes: [ПРН5, ПРН6, ПРН7, ПРН8, ПРН10, ПРН11]
 competencies: [ІК, ЗК4, ЗК5, СК3, СК4, СК5, СК6, СК7, СК8, СК9]
-tech_stack: [JavaScript, HTML, CSS, SQL, PostgreSQL, MongoDB, Node.js, React Native, React, Flutter, Django, Flask, REST API, GraphQL, Docker, Git, GitHub, Postman, Selenium]
+tech_stack: [JavaScript, HTML, CSS, SQL, PostgreSQL, MongoDB, Node.js 26, React Native, React, Flutter, Django 5.2, Flask, REST API, GraphQL, Docker, Git, GitHub, Postman, Selenium]
 instructors: []
 authors: [Чабан Олександр, Матвієнко Юрій, Парфьонова Тетяна]
-last_synced_with_industry: 2026-12-02
+last_synced_with_industry: 2026-12-03
 migration_status: migrated
 hours_source: РПНД
 sources:
@@ -81,11 +81,11 @@ sources:
 
 ### Тема 2. Серверна розробка: API, бази даних, авторизація
 
-Основи серверної частини застосунку. Створення REST API та GraphQL API. Огляд баз даних: реляційні та NoSQL рішення. Взаємодія сервера з базою даних. Автентифікація та авторизація: JWT, OAuth 2.0. Захист API від несанкціонованого доступу.
+Основи серверної частини застосунку; вибір підтримуваних LTS-версій платформ (Node.js 26 LTS, Django 5.2 LTS). Створення REST API та GraphQL API. Огляд баз даних: реляційні та NoSQL рішення. Взаємодія сервера з базою даних. Автентифікація та авторизація: JWT, OAuth 2.0. Захист API від несанкціонованого доступу.
 
 ### Тема 3. Клієнтська розробка: веб- та мобільні застосунки
 
-Фронтенд технології для клієнтської частини. HTML, CSS, JavaScript, фреймворки (React, Vue, Angular). Взаємодія клієнта із сервером через API. Використання бібліотек для керування станом (Redux, Vuex). Огляд технологій мобільної розробки: Flutter, React Native.
+Фронтенд технології для клієнтської частини. HTML, CSS, JavaScript, фреймворки (React, Vue, Angular). Взаємодія клієнта із сервером через API. Використання бібліотек для керування станом (Redux, Pinia — офіційна бібліотека стану Vue замість Vuex, який більше не розвивається). Огляд технологій мобільної розробки: Flutter, React Native.
 
 ### Тема 4. Взаємодія клієнта і сервера: REST, GraphQL, WebSockets
 
@@ -166,7 +166,7 @@ sources:
 
 ### Тема 5. Безпека клієнт-серверних застосунків: автентифікація, захист від атак
 
-- Ознайомлення з OWASP Top 10. Аналіз реальних атак на клієнт-серверні системи. Практика з безпечним зберіганням даних.
+- Ознайомлення з OWASP Top 10:2025. Аналіз реальних атак на клієнт-серверні системи. Практика з безпечним зберіганням даних.
 
 ### Тема 6. Тестування, оптимізація та розгортання клієнт-серверних застосунків
 
@@ -244,3 +244,6 @@ sources:
 ### Інтернет ресурси
 
 - Курс "С++ розробник". Базовий курс по створенню клієнт-серверних застосунків, мовою С++ на Prometheus. Доступ до ресурсу: https://prometheus.org.ua/prometheus-plus/programming-c/
+- OWASP Top 10:2025 / [Електронний ресурс]. – Режим доступу: https://top10.owasp.org/.
+- Документація Node.js / [Електронний ресурс]. – Режим доступу: https://nodejs.org/docs/latest/api/.
+- Документація Django 5.2 / [Електронний ресурс]. – Режим доступу: https://docs.djangoproject.com/en/5.2/.

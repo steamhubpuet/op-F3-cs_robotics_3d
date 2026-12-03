@@ -18,10 +18,10 @@ corequisites: [OK-30, OK-33]
 postrequisites: []
 program_learning_outcomes: [ПРН12, ПРН13, ПРН15]
 competencies: [ІК, ЗК4, ЗК5, СК6, СК9, СК10, СК15, СК17, СК18]
-tech_stack: [Docker, Windows Server, Windows, Active Directory, Linux, Hyper-V, VMware]
+tech_stack: [Docker, Windows Server 2025, Windows, Active Directory, Linux, Ubuntu 26.04 LTS, Hyper-V, VMware, VirtualBox]
 instructors: []
 authors: [Капітоненко Євген, Матвієнко Юрій, Чабан Олександр]
-last_synced_with_industry: 2026-12-02
+last_synced_with_industry: 2026-12-03
 migration_status: migrated
 hours_source: РПНД
 sources:
@@ -142,7 +142,7 @@ sources:
 
 ### Тема 3. Планування і встановлення операційної системи. Системні вимоги. Вибір сервера
 
-- Встановлення і початкове налаштування Windows Server.
+- Встановлення і початкове налаштування Windows Server 2025 (актуальний випуск LTSC).
 
 ### Тема 4. Файлова система
 
@@ -164,7 +164,7 @@ sources:
 
 ### Тема 8. Налаштування облікового запису
 
-- Ознайомлення з дистрибутивами Linux: Ubuntu, Debian, CentOS.
+- Ознайомлення з дистрибутивами Linux: Ubuntu 26.04 LTS, Debian, RHEL-сумісні Rocky Linux / AlmaLinux (CentOS Linux знято з підтримки 30.06.2024).
 - Встановлення та налаштування Linux..
 
 ### Тема 9. Файлова система та розділи Linux
@@ -226,7 +226,7 @@ sources:
 
 ### Тема 8. Налаштування облікового запису
 
-- Відмінності між дистрибутивами та їх сфери застосування. Методи оновлення та підтримки системи.
+- Відмінності між дистрибутивами та їх сфери застосування. Життєвий цикл випусків (LTS, кінець підтримки) і планування міграції з дистрибутивів, знятих з підтримки. Методи оновлення та підтримки системи.
 
 ### Тема 9. Файлова система та розділи Linux
 
@@ -354,4 +354,6 @@ sources:
 
 ### Інтернет ресурси
 
+- Документація Windows Server / [Електронний ресурс]. – Режим доступу: https://learn.microsoft.com/windows-server/.
+- Ubuntu Server documentation / [Електронний ресурс]. – Режим доступу: https://documentation.ubuntu.com/server/.
 - Cybrary https://www.cybrary.it/ –онлайн-платформа, що надає навчальні курси з адміністрування комп’ютерних систем, мереж та безпеки. Вона містить матеріали для початківців та професіоналів, пропонуючи курси з різних аспектів адміністрування систем, таких як операційні системи, сервери, бази даних і мережі.

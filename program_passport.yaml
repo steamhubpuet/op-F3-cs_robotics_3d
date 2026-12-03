@@ -288,7 +288,4 @@ components:
   cycle: elective
   credits: 5
   path: courses/elective/vk-04-dystsyplina-profesiinoho-vyboru-2
-open_issues:
-- id: N-01
-  component: OK-21
-  summary: 'Кредити ОК 21: 5 в ОПП і РПНД, 4 у навчальному плані. Сума рядків ОПП дає 181 (цикл спеціальних — 118), заявлено 180; прийнято 4 (цикл — 117).'
+open_issues: []

@@ -13,8 +13,8 @@ hours:
   labs: null
   self_study: null
 assessment: Іспит
-prerequisites: [OK-26, OK-33]
-corequisites: [OK-31, OK-34, OK-35]
+prerequisites: []
+corequisites: [OK-31, OK-34, OK-35, OK-33]
 postrequisites: [OK-26]
 program_learning_outcomes: [ПРН16]
 competencies: [ІК, ЗК4, ЗК5, СК1, СК5, СК12]

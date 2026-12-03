@@ -13,8 +13,8 @@ hours:
   labs: null
   self_study: null
 assessment: Публічний захист
-prerequisites: [OK-31, OK-32, OK-33]
-corequisites: [OK-34]
+prerequisites: [OK-32, OK-33]
+corequisites: [OK-34, OK-31]
 postrequisites: []
 program_learning_outcomes: [ПРН4, ПРН15, ПРН17, ПРН18, ПРН19, ПРН20]
 competencies: [СК3, СК4, СК8, СК9]

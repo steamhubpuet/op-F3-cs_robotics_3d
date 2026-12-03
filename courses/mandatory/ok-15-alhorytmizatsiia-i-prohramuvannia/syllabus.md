@@ -13,7 +13,7 @@ hours:
   labs: 0
   self_study: 100
 assessment: Іспит
-prerequisites: [OK-02]
+prerequisites: []
 corequisites: [OK-11]
 postrequisites: [OK-09, OK-16, OK-20, OK-30, OK-26]
 program_learning_outcomes: [ПРН4]

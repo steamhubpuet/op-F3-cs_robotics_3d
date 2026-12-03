@@ -12,9 +12,9 @@ hours:
   seminars: null
   labs: null
   self_study: null
-assessment: null
-prerequisites: [OK-32, OK-18, OK-23, OK-09, OK-27, OK-13, OK-20]
-corequisites: [OK-31, OK-30, OK-26, OK-19]
+assessment: Залік
+prerequisites: [OK-32, OK-23, OK-09, OK-27, OK-13, OK-20]
+corequisites: [OK-31, OK-30, OK-26, OK-19, OK-18]
 postrequisites: [OK-34, OK-35]
 program_learning_outcomes: [ПРН12, ПРН13, ПРН14, ПРН19, ПРН20, ПРН21]
 competencies: [СК3, СК4, СК8, СК9, СК11]
@@ -36,7 +36,7 @@ sources: []
 > **Потребує перевірки людиною**
 >
 > - Розподілу годин у джерелах немає: null заповнити після затвердження плану.
-> - Схема називає компонент «Навчальна практика»; форми контролю в таблиці ОПП немає.
+> - Схема називає компонент «Навчальна практика».
 
 ## Програмні результати навчання
 

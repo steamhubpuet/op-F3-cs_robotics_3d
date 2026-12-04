@@ -3,16 +3,16 @@ course_id: OK-36
 title: Основи національного спротиву
 component_type: mandatory
 cycle: general
-semester: 1
-credits_ects: 3
+semester: [1, 3]
+credits_ects: 6
 hours:
-  total: 90
-  lectures: 36
-  practicals: 24
+  total: 180
+  lectures: 72
+  practicals: 48
   seminars: 0
   labs: 0
-  self_study: 30
-assessment: Залік
+  self_study: 60
+assessment: Залік/Залік
 prerequisites: []
 corequisites: [OK-06, OK-01]
 postrequisites: []
@@ -23,7 +23,7 @@ instructors: []
 authors: []
 last_synced_with_industry: 2026-12-02
 migration_status: skeleton
-hours_source: навчальний план 2026 (1 курс)
+hours_source: навчальні плани 2026 (1 курс, сем. 1 — 3 кр., 36/24/30) і 2026/27 (2 курс, сем. 3 — 3 кр., 36/24/30)
 sources: []
 ---
 

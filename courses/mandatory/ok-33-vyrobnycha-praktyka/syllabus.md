@@ -3,19 +3,19 @@ course_id: OK-33
 title: Виробнича практика
 component_type: mandatory
 cycle: practice
-semester: 5
+semester: 4
 credits_ects: 5
 hours:
   total: 150
-  lectures: null
-  practicals: null
-  seminars: null
-  labs: null
-  self_study: null
+  lectures: 0
+  practicals: 0
+  seminars: 0
+  labs: 0
+  self_study: 150
 assessment: Залік
-prerequisites: [OK-32, OK-23, OK-09, OK-27, OK-13, OK-20]
-corequisites: [OK-31, OK-30, OK-26, OK-19, OK-18]
-postrequisites: [OK-34, OK-35]
+prerequisites: [OK-32, OK-13, OK-20]
+corequisites: [OK-23, OK-09, OK-27]
+postrequisites: [OK-34, OK-35, OK-31, OK-30, OK-26, OK-19, OK-18]
 program_learning_outcomes: [ПРН12, ПРН13, ПРН14, ПРН19, ПРН20, ПРН21]
 competencies: [СК3, СК4, СК8, СК9, СК11]
 tech_stack: []
@@ -23,7 +23,7 @@ instructors: []
 authors: []
 last_synced_with_industry: 2026-12-02
 migration_status: skeleton
-hours_source: credits_ects × 30 (розподілу в джерелах немає)
+hours_source: навчальний план 2026/27 (2 курс, сем. 4, 4 тижні)
 sources: []
 ---
 
@@ -35,7 +35,6 @@ sources: []
 > [!WARNING]
 > **Потребує перевірки людиною**
 >
-> - Розподілу годин у джерелах немає: null заповнити після затвердження плану.
 > - Схема називає компонент «Навчальна практика».
 
 ## Програмні результати навчання

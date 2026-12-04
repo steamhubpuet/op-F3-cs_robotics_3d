@@ -22,8 +22,8 @@ credits:
   mandatory: 160
   elective: 20
   by_cycle:
-    general: 28
-    special: 117
+    general: 31
+    special: 114
     practice: 11
     attestation: 4
     elective: 20
@@ -121,7 +121,7 @@ components:
 - id: OK-36
   title: Основи національного спротиву
   cycle: general
-  credits: 3
+  credits: 6
   path: courses/mandatory/ok-36-osnovy-natsionalnoho-sprotyvu
 - id: OK-07
   title: Правові основи діяльності в сфері інформаційних технологій та інформаційної безпеки
@@ -136,7 +136,7 @@ components:
 - id: OK-09
   title: Мікроконтролери та їх програмування
   cycle: special
-  credits: 5
+  credits: 4
   path: courses/mandatory/ok-09-mikrokontrolery-ta-ikh-prohramuvannia
 - id: OK-10
   title: Математичний аналіз
@@ -206,12 +206,12 @@ components:
 - id: OK-23
   title: Автоматика та автоматизація виробничих процесів
   cycle: special
-  credits: 5
+  credits: 4
   path: courses/mandatory/ok-23-avtomatyka-ta-avtomatyzatsiia-vyrobnychykh
 - id: OK-24
   title: Комп’ютерні мережі та Інтернет-речей
   cycle: special
-  credits: 5
+  credits: 4
   path: courses/mandatory/ok-24-kompiuterni-merezhi-ta-internet-rechei
 - id: OK-25
   title: Технології захисту інформації

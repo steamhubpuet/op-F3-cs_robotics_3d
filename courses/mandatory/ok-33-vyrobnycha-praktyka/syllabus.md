@@ -13,9 +13,9 @@ hours:
   labs: 0
   self_study: 150
 assessment: Залік
-prerequisites: [OK-32, OK-23, OK-09, OK-27, OK-13, OK-20]
-corequisites: [OK-31, OK-30, OK-26, OK-19, OK-18]
-postrequisites: [OK-34, OK-35]
+prerequisites: [OK-32, OK-13, OK-20]
+corequisites: [OK-23, OK-09, OK-27]
+postrequisites: [OK-34, OK-35, OK-31, OK-30, OK-26, OK-19, OK-18]
 program_learning_outcomes: [ПРН12, ПРН13, ПРН14, ПРН19, ПРН20, ПРН21]
 competencies: [СК3, СК4, СК8, СК9, СК11]
 tech_stack: []

@@ -1,16 +1,19 @@
-# CurInSync: автогенерація офіційних PDF (РПНД + паспорт ОП) після злиття PR у main.
+# CurInSync: автогенерація офіційних PDF (РПНД + паспорт ОП) і HTML-звіту про зміни після злиття PR у main.
+# Звіт: файл zvit-pdf-N.html у релізі та сайт GitHub Pages з історією перевірок
+# (Settings → Pages → Source: GitHub Actions; без цього крок Pages пропускається).
 name: build-official-pdfs
 
 on:
   push:
     branches: [main]
     paths:
-      - 'courses/**/syllabus.md'
+      - 'courses/**'
       - 'program_passport.yaml'
       - 'matrix_competencies.csv'
       - 'templates/**'
       - 'scripts/build_pdf.sh'
       - 'scripts/render_pdf_source.py'
+      - 'scripts/build_report.py'
   workflow_dispatch:
     inputs:
       all:
@@ -62,11 +65,21 @@ jobs:
           fi
           ls -la build/pdf
 
+      - name: HTML-звіт про зміни
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/build_report.py --out build/report --current-tag "pdf-${{ github.run_number }}" --pdf-dir build/pdf
+          cp build/report/latest.html "build/pdf/zvit-pdf-${{ github.run_number }}.html"
+          echo "Звіт: build/report/index.html" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Артефакт із PDF
         uses: actions/upload-artifact@v4
         with:
           name: official-pdfs-${{ github.run_number }}
-          path: build/pdf/*.pdf
+          path: |
+            build/pdf/*.pdf
+            build/pdf/*.html
           retention-days: 90
           if-no-files-found: ignore
 
@@ -77,4 +90,41 @@ jobs:
           tag_name: pdf-${{ github.run_number }}
           name: "Офіційні PDF №${{ github.run_number }} (${{ github.sha }})"
           body: "Згенеровано автоматично після злиття змін у main. Ревізія: ${{ github.sha }}."
-          files: build/pdf/*.pdf
+          files: |
+            build/pdf/*.pdf
+            build/pdf/*.html
+
+  pages:
+    # Сайт зі звітами всіх перевірок. Потрібно один раз увімкнути: Settings → Pages → Source: GitHub Actions.
+    needs: pdf
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Звіти всіх перевірок
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pip install pyyaml
+          sudo apt-get install -y -qq pandoc >/dev/null || true
+          git fetch --tags --force
+          python scripts/build_report.py --out build/site
+          cp build/site/index.html build/site/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+      - id: deploy
+        uses: actions/deploy-pages@v4

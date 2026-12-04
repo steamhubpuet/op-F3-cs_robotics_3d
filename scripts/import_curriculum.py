@@ -127,6 +127,9 @@ def compare(rows: list[dict], syllabi: dict[str, dict]) -> int:
         sem = d["semester"]
         sem = ",".join(map(str, sem)) if isinstance(sem, list) else ("" if sem is None else str(sem))
         diffs = []
+        parts = set(sem.split(","))
+        if len(parts) > 1 and set(plan_sem.split(",")) < parts:
+            continue  # компонент на кілька семестрів: план курсу містить лише його частину
         if sem != plan_sem:
             diffs.append(f"semester {sem or 'null'} → {plan_sem}")
         if num(d["credits_ects"]) != row["credits"]:

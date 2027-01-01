@@ -18,10 +18,10 @@ corequisites: []
 postrequisites: [OK-32, OK-33, OK-25, OK-29, OK-30]
 program_learning_outcomes: [ПРН6, ПРН7, ПРН13]
 competencies: [ІК, ЗК4, ЗК5, СК5, СК6, СК10]
-tech_stack: [MQTT, Zigbee, LoRaWAN]
+tech_stack: [MQTT 5.0, CoAP, Zigbee, LoRaWAN 1.0.4, Matter, Wireshark]
 instructors: []
 authors: [Капітоненко Євген, Матвієнко Юрій, Чабан Олександр]
-last_synced_with_industry: 2026-12-02
+last_synced_with_industry: 2027-01-01
 migration_status: migrated
 hours_source: навчальний план 2026/27 (2 курс); розподіл за темами — РПНД, пропорційно до 120 год
 sources:
@@ -106,7 +106,7 @@ sources:
 
 ### Тема 10. Класифікація протоколів і технологій Інтернету речей
 
-Основні протоколи IoT: MQTT, CoAP, AMQP. Огляд технологій зв’язку: LoRaWAN, NB-IoT, Zigbee, Bluetooth LE, Wi-Fi.
+Основні протоколи IoT: MQTT (версія 5.0), CoAP, AMQP. Огляд технологій зв’язку: LoRaWAN, NB-IoT, Zigbee (зокрема Zigbee 4.0, зворотно сумісний із Zigbee 3.0), Bluetooth LE, Wi-Fi. Matter як стандарт сумісності пристроїв розумного дому поверх Wi-Fi, Ethernet і Thread.
 
 ## Теми практичних занять
 
@@ -147,7 +147,7 @@ sources:
 
 ### Тема 8. Транспортний та прикладний рівні
 
-- Аналіз роботи TCP та UDP на прикладах мережевого трафіку.
+- Аналіз роботи TCP та UDP на прикладах мережевого трафіку, захопленого у Wireshark.
 - Налаштування сервісів прикладного рівня (веб-сервер, поштовий сервер, DNS-сервер).
 
 ### Тема 9. Загальна архітектура Інтернету речей
@@ -157,7 +157,7 @@ sources:
 
 ### Тема 10. Класифікація протоколів і технологій Інтернету речей
 
-- Налаштування MQTT для обміну даними між IoT-пристроями.
+- Налаштування MQTT для обміну даними між IoT-пристроями, зокрема автентифікації клієнтів і шифрування TLS.
 - Тестування зв’язку IoT-пристроїв через протоколи CoAP та LoRaWAN.
 
 ## Самостійна робота
@@ -285,3 +285,5 @@ sources:
 ### Інтернет ресурси
 
 - Вступ до мереж (ITN)” CCNAv7. Cisco Networking Academy Ukraine [Електронний ресурс]. – URL: https://www.netacad.com
+- MQTT Version 5.0. OASIS Standard, 2019 [Електронний ресурс]. – URL: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+- TS001-1.0.4 LoRaWAN L2 1.0.4 Specification / LoRa Alliance [Електронний ресурс]. – URL: https://resources.lora-alliance.org/technical-specifications/ts001-1-0-4-lorawan-l2-1-0-4-specification

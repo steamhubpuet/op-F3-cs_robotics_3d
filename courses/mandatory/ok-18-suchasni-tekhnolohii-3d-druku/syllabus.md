@@ -18,10 +18,10 @@ corequisites: [OK-17]
 postrequisites: [OK-34, OK-35]
 program_learning_outcomes: [ПРН9, ПРН12, ПРН17, ПРН19, ПРН21]
 competencies: [ІК, ЗК4, ЗК5, ЗК8, СК10, СК17]
-tech_stack: [Cura, PrusaSlicer, FDM, SLA, SLS]
+tech_stack: [Cura 5.14, PrusaSlicer 2.9, OrcaSlicer 2.5, Blender, FDM, SLA, SLS, 3MF]
 instructors: []
 authors: [Матвієнко Юрій, Парфьонова Тетяна, Чабан Олександр]
-last_synced_with_industry: 2026-12-02
+last_synced_with_industry: 2027-01-01
 migration_status: migrated
 hours_source: РПНД
 sources:
@@ -83,7 +83,7 @@ sources:
 
 ### Тема 3. Підготовка 3D-моделей до друку (слайсинг, підтримки)
 
-Поняття про слайсинг. Основи підготовки моделей до друку. Визначення підтримок та їх роль. Налаштування параметрів друку (товщина шару, щільність заповнення, швидкість друку). Використання популярних програм для підготовки моделей (Cura, PrusaSlicer, Simplify3D).
+Поняття про слайсинг. Основи підготовки моделей до друку. Визначення підтримок та їх роль. Налаштування параметрів друку (товщина шару, щільність заповнення, швидкість друку). Використання популярних програм для підготовки моделей (Cura, PrusaSlicer, OrcaSlicer, Simplify3D). Формати обміну моделями: STL, STEP і 3MF (ISO/IEC 25422:2025).
 
 ### Тема 4. Налаштування параметрів друку та калібрування принтера
 
@@ -95,7 +95,7 @@ sources:
 
 ### Тема 6. Оптимізація моделей для ефективного друку
 
-Основи редагування моделей для покращення якості друку. Використання програм для перевірки та виправлення помилок у 3D-моделях (Netfabb, Meshmixer). Зменшення використання матеріалів без втрати якості.
+Основи редагування моделей для покращення якості друку. Використання програм для перевірки та виправлення помилок у 3D-моделях (3D Print Toolbox для Blender, Autodesk Fusion with Netfabb). Meshmixer більше не розвивається й не підтримується виробником, тому розглядається лише оглядово. Зменшення використання матеріалів без втрати якості.
 
 ### Тема 7. Практичний проєкт: створення об'єкта для 3D-друку
 
@@ -118,7 +118,7 @@ sources:
 
 ### Тема 3. Підготовка 3D-моделей до друку (слайсинг, підтримки)
 
-- Використання програм слайсингу для підготовки моделі до друку.
+- Використання програм слайсингу для підготовки моделі до друку. Порівняння результатів для однієї моделі у двох слайсерах; збереження проєкту у форматі 3MF.
 - Оптимізація параметрів друку для отримання якісного виробу.
 - Робота з підтримками: створення та налаштування.
 
@@ -137,7 +137,7 @@ sources:
 ### Тема 6. Оптимізація моделей для ефективного друку
 
 - Оптимізація геометрії 3D-моделі перед друком.
-- Використання програм для аналізу та виправлення помилок.
+- Використання програм для аналізу та виправлення помилок (пошук незамкненої геометрії, виправлення нормалей і отворів у 3D Print Toolbox для Blender).
 - Тестування друку моделей з мінімальною витратою матеріалів.
 
 ### Тема 7. Практичний проєкт: створення об'єкта для 3D-друку
@@ -238,4 +238,6 @@ sources:
 
 ### Інтернет ресурси
 
-- Курс "The Complete 3D-Printing Course - Masterclass". Базовий курс на udemy. Доступ до ресурсу: https://www.udemy.com/course/the-complete-3d-printing-course-masterclass/?utm_source=adwords&utm_medium=udemyads&utm_campaign=Search_DSA_Beta_Prof_la.EN_cc.ROW-English&campaigntype=Search&portfolio=ROW-English&language=EN&product=Course&test=&audience=DSA&topic=&priority=Beta&utm_content=deal4584&utm_term=_._ag_162511579844_._ad_696197165448_._kw__._de_c_._dm__._pl__._ti_dsa-1677053900288_._li_9198615_._pd__._&matchtype=&gad_source=1&gclid=Cj0KCQjwkN--BhDkARIsAD_mnIpy4_FhiugbbxNxcpLbAOJ-YzihtjY79Rq0OhnSscTLpHjd0hyonwMaAh1tEALw_wcB&couponCode=PMNVD25A
+- Курс "The Complete 3D-Printing Course - Masterclass". Базовий курс на udemy. Доступ до ресурсу: https://www.udemy.com/course/the-complete-3d-printing-course-masterclass/
+- 3MF Specification / 3MF Consortium [Електронний ресурс]. – Режим доступу: https://3mf.io/spec/
+- 3D Print Toolbox / Blender Extensions [Електронний ресурс]. – Режим доступу: https://extensions.blender.org/add-ons/print3d-toolbox/
